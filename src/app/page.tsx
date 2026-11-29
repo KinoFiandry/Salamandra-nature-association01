@@ -10,52 +10,44 @@ import { Shield, BookOpen, Search, ArrowRight, Heart, Users, ChevronLeft, Chevro
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 
-function TeamMemberCard({ member, language, index }: { member: any, language: string, index: number }) {
-  const [isExpanded, setIsExpanded] = React.useState(false);
-  const role = language === 'fr' ? member.role_fr : member.role_en;
-  const bio = language === 'fr' ? member.bio_fr : member.bio_en;
+function TeamMemberCard({ member, language, index }: { member: any; language: string; index: number }) {
+  const role = language === "fr" ? member.role_fr : member.role_en;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
-      className="bg-white dark:bg-sage-800 rounded-[2rem] overflow-hidden border border-terracotta-100 dark:border-sage-700 shadow-sm hover:shadow-xl transition-all group flex flex-col h-full"
-    >
-      <div className="h-64 overflow-hidden relative flex-shrink-0">
-        <Image
-          src={member.photo_url || '/images/placeholder.jpg'}
-          alt={member.name}
-          fill
-          sizes="(max-width: 768px) 85vw, (max-width: 1280px) 45vw, 22vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-sage-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-      </div>
-      <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-lg font-black text-sage-800 dark:text-sage-100 mb-1 line-clamp-2">{member.name}</h3>
-        <p className="text-terracotta-600 dark:text-terracotta-400 font-bold text-sm mb-4 min-h-[40px]">{role}</p>
-        <div className="relative">
-          <p className={`text-sage-700/60 dark:text-sage-300/80 text-sm leading-relaxed ${!isExpanded ? 'line-clamp-4' : ''}`}>
-            {bio}
-          </p>
-          {bio && bio.length > 150 && (
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsExpanded(!isExpanded);
-              }}
-              className="mt-2 text-terracotta-600 dark:text-terracotta-400 font-bold text-xs hover:text-terracotta-700 transition-colors uppercase tracking-wider"
-            >
-              {isExpanded
-                ? (language === 'fr' ? 'Voir moins' : 'See less')
-                : (language === 'fr' ? 'Voir plus' : 'See more')}
-            </button>
-          )}
+    <Link href={`/team#member-${member.id || index}`} className="block h-full">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.1 }}
+        className="bg-white dark:bg-sage-800 rounded-[2rem] overflow-hidden border border-terracotta-100 dark:border-sage-700 shadow-sm hover:shadow-xl hover:border-terracotta-300 transition-all group flex flex-col h-full cursor-pointer"
+      >
+        <div className="h-64 overflow-hidden relative flex-shrink-0">
+          <Image
+            src={member.photo_url || "/images/placeholder.jpg"}
+            alt={member.name}
+            fill
+            sizes="(max-width: 768px) 85vw, (max-width: 1280px) 45vw, 22vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-sage-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
-      </div>
-    </motion.div>
+        <div className="p-6 flex flex-col flex-grow justify-between">
+          <div>
+            <h3 className="text-lg font-black text-sage-800 dark:text-sage-100 group-hover:text-terracotta-500 transition-colors mb-1 line-clamp-2">
+              {member.name}
+            </h3>
+            <p className="text-terracotta-600 dark:text-terracotta-400 font-bold text-sm">
+              {role}
+            </p>
+          </div>
+          <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-sage-500 group-hover:text-terracotta-500 transition-colors">
+            {language === "fr" ? "Voir la biographie" : "View bio"}
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+          </span>
+        </div>
+      </motion.div>
+    </Link>
   );
 }
 

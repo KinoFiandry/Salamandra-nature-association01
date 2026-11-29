@@ -22,7 +22,18 @@ export default function TeamPage() {
         setLoading(false);
       });
   }, []);
-
+  useEffect(() => {
+    if (!loading && typeof window !== "undefined" && window.location.hash) {
+      const targetId = window.location.hash.replace("#", "");
+      const element = document.getElementById(targetId);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 150);
+      }
+    }
+  }, [loading]);
+  
   return (
     <div className="min-h-screen bg-white dark:bg-sage-950 pb-20 transition-colors duration-300">
       {/* En-tête */}
@@ -70,11 +81,12 @@ export default function TeamPage() {
               return (
                 <motion.div
                   key={member.id || member.name}
+                  id={`member-${member.id || index}`}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
-                  className="bg-sage-50/50 dark:bg-sage-800/40 rounded-3xl overflow-hidden border border-sage-100 dark:border-sage-700 shadow-sm hover:shadow-xl transition-all flex flex-col md:flex-row"
+                  className="scroll-mt-32 bg-sage-50/50 dark:bg-sage-800/40 rounded-3xl overflow-hidden border border-sage-100 dark:border-sage-700 shadow-sm hover:shadow-xl transition-all flex flex-col md:flex-row"
                 >
                   {/* Photo à gauche sur ordinateur, en haut sur mobile */}
                   <div className="w-full md:w-80 lg:w-96 h-80 md:h-auto min-h-[320px] flex-shrink-0 relative bg-sage-200 dark:bg-sage-700 overflow-hidden">

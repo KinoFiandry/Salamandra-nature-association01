@@ -13,6 +13,7 @@ interface Partner {
   logo_url: string;
   website_url: string;
   type: string;
+  display_order?: number;
 }
 
 export default function PartnersPage() {
@@ -29,7 +30,8 @@ export default function PartnersPage() {
     const { data, error } = await supabase
       .from("partners")
       .select("*")
-      .order("name", { ascending: true });
+      .order("display_order", { ascending: true, nullsFirst: false }) 
+      .order("name", { ascending: true }); 
 
     if (!error && data) {
       setPartners(data);
@@ -37,7 +39,9 @@ export default function PartnersPage() {
     setLoading(false);
   };
 
-  const partnerTypes = Array.from(new Set(partners.map(p => p.type)));
+  const partnerTypes = ["international", "local"].filter((type) =>
+    partners.some((p) => p.type === type)
+  );
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20">

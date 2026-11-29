@@ -20,7 +20,7 @@ function TeamMemberCard({ member, language, index }: { member: any; language: st
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: index * 0.1 }}
-        className="bg-white dark:bg-sage-800 rounded-[2rem] overflow-hidden border border-terracotta-100 dark:border-sage-700 shadow-sm hover:shadow-xl hover:border-terracotta-300 transition-all group flex flex-col h-full cursor-pointer"
+        className="bg-white dark:bg-sage-800 rounded-[2rem] overflow-hidden border border-terracotta-100 dark:border-sage-700 shadow-sm hover:shadow-xl transition-all group/card flex flex-col h-full cursor-pointer"
       >
         <div className="h-64 overflow-hidden relative flex-shrink-0">
           <Image
@@ -28,22 +28,21 @@ function TeamMemberCard({ member, language, index }: { member: any; language: st
             alt={member.name}
             fill
             sizes="(max-width: 768px) 85vw, (max-width: 1280px) 45vw, 22vw"
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-sage-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
         <div className="p-6 flex flex-col flex-grow justify-between">
           <div>
-            <h3 className="text-lg font-black text-sage-800 dark:text-sage-100 group-hover:text-terracotta-500 transition-colors mb-1 line-clamp-2">
+            <h3 className="text-lg font-black text-sage-800 dark:text-sage-100 mb-1 line-clamp-2">
               {member.name}
             </h3>
             <p className="text-terracotta-600 dark:text-terracotta-400 font-bold text-sm">
               {role}
             </p>
           </div>
-          <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-sage-500 group-hover:text-terracotta-500 transition-colors">
+          <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-sage-500 group-hover/card:text-terracotta-500 transition-colors">
             {language === "fr" ? "Voir la biographie" : "View bio"}
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover/card:translate-x-1 transition-transform" />
           </span>
         </div>
       </motion.div>

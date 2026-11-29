@@ -98,7 +98,7 @@ export default function PartnersPage() {
                       whileHover={{ y: -5 }}
                       className="bg-white p-8 rounded-[2rem] border border-sage-100 shadow-sm flex flex-col items-center justify-center gap-4 group transition-all hover:shadow-xl hover:border-sage-200"
                     >
-                      <div className="w-24 h-24 relative grayscale group-hover:grayscale-0 transition-all duration-500">
+                      <div className="w-24 h-24 relative group-hover:scale-105 transition-transform duration-300">
                         {partner.logo_url ? (
                           <Image
                             src={partner.logo_url}

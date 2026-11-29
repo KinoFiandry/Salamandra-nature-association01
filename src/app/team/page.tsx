@@ -40,7 +40,7 @@ export default function TeamPage() {
       </div>
 
       {/* Contenu principal */}
-      <div className="max-w-7xl mx-auto px-4 mt-20">
+      <div className="max-w-6xl mx-auto px-4 mt-20">
         <div className="flex items-center gap-4 mb-12">
           <div className="w-12 h-12 bg-sage-100 dark:bg-sage-800 rounded-xl flex items-center justify-center text-sage-600 dark:text-sage-300">
             <Users className="w-6 h-6" />
@@ -62,7 +62,7 @@ export default function TeamPage() {
             </p>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="space-y-10">
             {teamMembers.map((member, index) => {
               const role = language === "fr" ? member.role_fr : member.role_en;
               const bio = language === "fr" ? member.bio_fr : member.bio_en;
@@ -70,32 +70,32 @@ export default function TeamPage() {
               return (
                 <motion.div
                   key={member.id || member.name}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-sage-50/50 dark:bg-sage-800/40 rounded-3xl overflow-hidden border border-sage-100 dark:border-sage-700 shadow-sm hover:shadow-xl transition-all flex flex-col"
+                  transition={{ delay: index * 0.08 }}
+                  className="bg-sage-50/50 dark:bg-sage-800/40 rounded-3xl overflow-hidden border border-sage-100 dark:border-sage-700 shadow-sm hover:shadow-xl transition-all flex flex-col md:flex-row"
                 >
-                  {/* Photo */}
-                  <div className="h-72 w-full overflow-hidden flex-shrink-0 relative bg-sage-200 dark:bg-sage-700">
+                  {/* Photo à gauche sur ordinateur, en haut sur mobile */}
+                  <div className="w-full md:w-80 lg:w-96 h-80 md:h-auto min-h-[320px] flex-shrink-0 relative bg-sage-200 dark:bg-sage-700 overflow-hidden">
                     <Image
                       src={member.photo_url || "/images/placeholder.jpg"}
                       alt={member.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, 384px"
                       className="object-cover object-center hover:scale-105 transition-transform duration-500"
                     />
                   </div>
 
-                  {/* Nom, Rôle et Bio complète */}
-                  <div className="p-8 flex flex-col flex-grow">
-                    <h3 className="text-2xl font-bold text-sage-800 dark:text-sage-100 mb-1">
+                  {/* Infos à droite : Nom, Rôle et Bio complète */}
+                  <div className="p-8 md:p-10 flex flex-col justify-center flex-grow">
+                    <h3 className="text-3xl font-bold text-sage-800 dark:text-sage-100 mb-2">
                       {member.name}
                     </h3>
-                    <p className="text-terracotta-500 dark:text-terracotta-400 font-bold text-sm uppercase tracking-wider mb-4">
+                    <p className="text-terracotta-500 dark:text-terracotta-400 font-bold text-sm uppercase tracking-wider mb-6">
                       {role}
                     </p>
-                    <p className="whitespace-pre-line text-sage-700/80 dark:text-sage-300/90 text-base leading-relaxed">
+                    <p className="whitespace-pre-line text-sage-700/80 dark:text-sage-300/90 text-lg leading-relaxed">
                       {bio}
                     </p>
                   </div>

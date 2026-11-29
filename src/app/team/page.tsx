@@ -86,21 +86,21 @@ export default function TeamPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
-                  className="scroll-mt-32 bg-sage-50/50 dark:bg-sage-800/40 rounded-3xl overflow-hidden border border-sage-100 dark:border-sage-700 shadow-sm hover:shadow-xl transition-all flex flex-col md:flex-row"
+                  className="scroll-mt-32 bg-sage-50/50 dark:bg-sage-800/40 rounded-3xl p-6 md:p-10 border border-sage-100 dark:border-sage-700 shadow-sm hover:shadow-xl transition-all flex flex-col md:flex-row md:items-start gap-8"
                 >
-                  {/* Photo à gauche sur ordinateur, en haut sur mobile */}
-                  <div className="w-full md:w-80 lg:w-96 h-80 md:h-auto min-h-[320px] flex-shrink-0 relative bg-sage-200 dark:bg-sage-700 overflow-hidden">
+                  {/* Photo fixée en haut à gauche (taille fixe, ne s'étire plus) */}
+                  <div className="w-full md:w-64 lg:w-72 h-72 flex-shrink-0 relative rounded-2xl overflow-hidden bg-sage-200 dark:bg-sage-700 shadow-md">
                     <Image
                       src={member.photo_url || "/images/placeholder.jpg"}
                       alt={member.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, 384px"
-                      className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, 288px"
+                      className="object-cover object-top hover:scale-105 transition-transform duration-500"
                     />
                   </div>
 
                   {/* Infos à droite : Nom, Rôle et Bio complète */}
-                  <div className="p-8 md:p-10 flex flex-col justify-center flex-grow">
+                  <div className="flex flex-col flex-grow">
                     <h3 className="text-3xl font-bold text-sage-800 dark:text-sage-100 mb-2">
                       {member.name}
                     </h3>

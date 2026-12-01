@@ -98,7 +98,7 @@ export default function ContactPage() {
               </h4>
               <div className="flex flex-wrap items-center gap-4">
                 {[
-                  { icon: Facebook, label: "Facebook", href: "https://facebook.com" },
+                  { icon: Facebook, label: "Facebook", href: "https://web.facebook.com/SalamandraNature/?ref=embed_page#" },
                   { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
                   { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
                   { icon: Youtube, label: "YouTube", href: "https://youtube.com" },

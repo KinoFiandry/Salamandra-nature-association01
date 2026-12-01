@@ -6,7 +6,26 @@ import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
-import { Shield, BookOpen, Search, ArrowRight, Heart, Users, ChevronLeft, ChevronRight, Target, Leaf, GraduationCap, TreePine, Globe, Sprout } from "lucide-react";
+import {
+  Shield,
+  BookOpen,
+  Search,
+  ArrowRight,
+  Heart,
+  Users,
+  ChevronLeft,
+  ChevronRight,
+  Target,
+  Leaf,
+  GraduationCap,
+  TreePine,
+  Globe,
+  Sprout,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Youtube,
+} from "lucide-react";
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 
@@ -432,10 +451,51 @@ export default function Home() {
                   style={{ height: '5rem', width: 'auto' }}
                 />
               </div>
-              <p className="text-sage-200/60 text-lg max-w-md leading-relaxed">
+              <p className="text-sage-200/60 text-lg max-w-md leading-relaxed mb-8">
                 {t('footer.desc')}
               </p>
+
+              {/* Liens Réseaux Sociaux */}
+              <div className="flex items-center gap-4">
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="w-11 h-11 rounded-full bg-sage-900 border border-sage-800 flex items-center justify-center text-sage-200 hover:bg-terracotta-500 hover:text-white hover:border-terracotta-500 transition-all"
+                >
+                  <Facebook className="w-5 h-5" />
+                </a>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-11 h-11 rounded-full bg-sage-900 border border-sage-800 flex items-center justify-center text-sage-200 hover:bg-terracotta-500 hover:text-white hover:border-terracotta-500 transition-all"
+                >
+                  <Instagram className="w-5 h-5" />
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="w-11 h-11 rounded-full bg-sage-900 border border-sage-800 flex items-center justify-center text-sage-200 hover:bg-terracotta-500 hover:text-white hover:border-terracotta-500 transition-all"
+                >
+                  <Linkedin className="w-5 h-5" />
+                </a>
+                <a
+                  href="https://youtube.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  className="w-11 h-11 rounded-full bg-sage-900 border border-sage-800 flex items-center justify-center text-sage-200 hover:bg-terracotta-500 hover:text-white hover:border-terracotta-500 transition-all"
+                >
+                  <Youtube className="w-5 h-5" />
+                </a>
+              </div>
             </div>
+
             <div>
               <h4 className="text-white font-bold text-lg mb-8 uppercase tracking-widest">{t('footer.links')}</h4>
               <ul className="space-y-4">
@@ -448,6 +508,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
+
             <div>
               <h4 className="text-white font-bold text-lg mb-8 uppercase tracking-widest">{t('footer.contact')}</h4>
               <div className="text-sage-200/60 space-y-4 leading-relaxed">
@@ -457,6 +518,7 @@ export default function Home() {
               </div>
             </div>
           </div>
+
           <div className="border-t border-sage-900 mt-20 pt-10 text-center text-sage-200/40 text-sm">
             &copy; {new Date().getFullYear()} Salamandra Nature - Madagascar.
           </div>

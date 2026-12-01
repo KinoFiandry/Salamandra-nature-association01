@@ -31,7 +31,10 @@ export async function generateAccessToken(): Promise<string> {
   return data.access_token;
 }
 
-export async function generateClientToken(): Promise<string> {
+export async function generateClientToken(
+  currency: string = "EUR",
+  intent: string = "CAPTURE"
+): Promise<string> {
   const accessToken = await generateAccessToken();
 
   const response = await fetch(`${PAYPAL_API_URL}/v1/identity/generate-token`, {
@@ -42,6 +45,9 @@ export async function generateClientToken(): Promise<string> {
       "Accept-Language": "en_US",
       "Content-Type": "application/json",
     },
+    body: JSON.stringify({
+      customer_id: undefined,
+    }),
   });
 
   if (!response.ok) {

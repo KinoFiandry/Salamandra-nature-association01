@@ -14,6 +14,7 @@ export async function generateAccessToken(): Promise<string> {
 
   const response = await fetch(`${PAYPAL_API_URL}/v1/oauth2/token`, {
     method: "POST",
+    cache: "no-store",
     headers: {
       Authorization: `Basic ${auth}`,
       "Content-Type": "application/x-www-form-urlencoded",
@@ -28,4 +29,26 @@ export async function generateAccessToken(): Promise<string> {
 
   const data = await response.json();
   return data.access_token;
+}
+
+export async function generateClientToken(): Promise<string> {
+  const accessToken = await generateAccessToken();
+
+  const response = await fetch(`${PAYPAL_API_URL}/v1/identity/generate-token`, {
+    method: "POST",
+    cache: "no-store",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Accept-Language": "en_US",
+      "Content-Type": "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    const error = await response.text();
+    throw new Error(`Failed to get PayPal client token: ${error}`);
+  }
+
+  const data = await response.json();
+  return data.client_token;
 }

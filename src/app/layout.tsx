@@ -9,9 +9,44 @@ import { Navbar } from "@/components/Navbar";
 import VisitTracker from "@/components/VisitTracker";
 import BackToTop from "@/components/BackToTop";
 
+const SITE_URL = "https://salamandranature.org"; // Remplacez par votre domaine définitif si vous en achetez un
+
 export const metadata: Metadata = {
-  title: "Salamandra Nature Association",
-  description: "Official platform for turtle protection and conservation in Madagascar",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Salamandra Nature | Protection des tortues et de la biodiversité à Madagascar",
+    template: "%s | Salamandra Nature",
+  },
+  description:
+    "Association à but non lucratif engagée en France et à Madagascar pour la conservation des tortues terrestres endémiques (Sokake, Sokapila), la préservation des habitats naturels et le développement durable.",
+  keywords: [
+    "Salamandra Nature",
+    "Association Salamandra Nature",
+    "tortues Madagascar",
+    "Sokake",
+    "Sokapila",
+    "Astrochelys radiata",
+    "Pyxis arachnoides",
+    "conservation biodiversité Madagascar",
+    "protection environnement Madagascar",
+  ],
+  openGraph: {
+    title: "Salamandra Nature",
+    description:
+      "Association engagée en France et à Madagascar pour la protection des tortues terrestres endémiques et de la biodiversité.",
+    url: SITE_URL,
+    siteName: "Salamandra Nature",
+    images: [
+      {
+        url: "/images/logo.png",
+        width: 800,
+        height: 600,
+        alt: "Logo Salamandra Nature",
+      },
+    ],
+    locale: "fr_FR",
+    type: "website",
+  },
   icons: {
     icon: "/images/logo.png",
     apple: "/images/logo.png",
@@ -23,8 +58,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Salamandra Nature",
+    alternateName: ["Salamandra Nature Association", "Association Salamandra Nature"],
+    url: SITE_URL,
+  };
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="fr" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://iqxjqpxnurxlmolncews.supabase.co" />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
@@ -35,8 +78,13 @@ export default function RootLayout({
             __html: `(function(){var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d)){document.documentElement.classList.add('dark');}})();`,
           }}
         />
+        {/* Données structurées Google pour afficher "Salamandra Nature" dans les résultats */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
-        <body className="antialiased font-sans" suppressHydrationWarning>
+      <body className="antialiased font-sans" suppressHydrationWarning>
         <Script
           id="orchids-browser-logs"
           src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts/orchids-browser-logs.js"

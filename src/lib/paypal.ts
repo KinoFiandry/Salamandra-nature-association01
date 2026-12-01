@@ -1,6 +1,6 @@
 const PAYPAL_API_URL = process.env.PAYPAL_ENV === "production"
-  ? "https://api-m.paypal.com"
-  : "https://api-m.sandbox.paypal.com";
+  ? "https://paypal.com"
+  : "https://paypal.com";
 
 export async function generateAccessToken(): Promise<string> {
   const clientId = process.env.PAYPAL_CLIENT_ID?.trim();

@@ -4,7 +4,18 @@ import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, Loader2, CheckCircle } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Loader2,
+  CheckCircle,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Youtube,
+} from "lucide-react";
 
 export default function ContactPage() {
   const { t, language } = useI18n();
@@ -80,6 +91,31 @@ export default function ContactPage() {
                   </div>
                 </div>
               ))}
+              {/* Réseaux Sociaux */}
+            <div className="mt-14 pt-10 border-t border-sage-100">
+              <h4 className="text-sm font-black text-sage-800 uppercase tracking-widest mb-6">
+                {language === "fr" ? "Suivez-nous" : "Follow Us"}
+              </h4>
+              <div className="flex flex-wrap items-center gap-4">
+                {[
+                  { icon: Facebook, label: "Facebook", href: "https://facebook.com" },
+                  { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
+                  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
+                  { icon: Youtube, label: "YouTube", href: "https://youtube.com" },
+                ].map((social, i) => (
+                  <a
+                    key={i}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="w-14 h-14 bg-sage-50 rounded-2xl flex items-center justify-center text-sage-600 border border-sage-100 shadow-sm hover:bg-terracotta-500 hover:text-white hover:border-terracotta-500 transition-all"
+                  >
+                    <social.icon className="w-6 h-6" />
+                  </a>
+                ))}
+              </div>
+            </div>
             </div>
           </div>
 

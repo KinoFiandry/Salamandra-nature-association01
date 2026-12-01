@@ -458,7 +458,7 @@ export default function Home() {
               {/* Liens Réseaux Sociaux */}
               <div className="flex items-center gap-4">
                 <a
-                  href="https://facebook.com"
+                  href="https://web.facebook.com/SalamandraNature/?ref=embed_page#"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"

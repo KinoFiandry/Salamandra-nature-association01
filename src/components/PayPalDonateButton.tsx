@@ -6,6 +6,7 @@ import {
   PayPalButtons,
   usePayPalScriptReducer,
 } from "@paypal/react-paypal-js";
+import { useI18n } from "@/lib/i18n";
 
 function ButtonsWrapper({
   amount,
@@ -28,6 +29,7 @@ function ButtonsWrapper({
   onError?: (error: string) => void;
 }) {
   const [{ isRejected, isPending }] = usePayPalScriptReducer();
+  const { language } = useI18n();
 
   const handleCreateOrder = useCallback(async () => {
     const res = await fetch("/api/paypal/create-order", {
@@ -73,10 +75,15 @@ function ButtonsWrapper({
   if (isRejected) {
     return (
       <div className="p-4 bg-red-50 border border-red-100 rounded-lg text-red-600 text-sm">
-        <p className="font-bold mb-1">Failed to load Payment System</p>
+        <p className="font-bold mb-1">
+          {language === "fr"
+            ? "Impossible de charger le système de paiement"
+            : "Failed to load Payment System"}
+        </p>
         <p>
-          Please check your internet connection or disable any ad-blockers that
-          might be preventing the payment from loading.
+          {language === "fr"
+            ? "Veuillez vérifier votre connexion Internet ou désactiver votre bloqueur de publicités."
+            : "Please check your internet connection or disable any ad-blockers that might be preventing the payment from loading."}
         </p>
       </div>
     );
@@ -86,36 +93,48 @@ function ButtonsWrapper({
     return (
       <div className="space-y-3 animate-pulse">
         <div className="h-14 bg-sage-100 rounded-lg" />
-        <div className="h-14 bg-sage-100 rounded-lg" />
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-sage-600 mb-2 text-center">
-        Secure payment via PayPal. You can pay with your PayPal account or{" "}
-        <strong>click &quot;Debit or Credit Card&quot;</strong> to pay directly
-        (no PayPal account required).
+      <p className="text-sm text-sage-700 mb-2 text-center">
+        {language === "fr" ? (
+          <>
+            Paiement sécurisé par{" "}
+            <strong>carte bancaire (Visa, Mastercard...)</strong> — aucun compte
+            PayPal requis.
+          </>
+        ) : (
+          <>
+            Secure payment by{" "}
+            <strong>debit or credit card (Visa, Mastercard...)</strong> — no
+            PayPal account required.
+          </>
+        )}
       </p>
-        <PayPalButtons
-          style={{
-            layout: "vertical",
-            color: "gold",
-            shape: "rect",
-            label: "donate",
-            tagline: false,
-          }}
-          createOrder={handleCreateOrder}
-          onApprove={handleApprove}
-          onError={(err) => {
-            console.error("PayPal Button Error:", err);
-            // This is where the user sees "Something went wrong" in the PayPal UI
-            // But we can also show a local error message
-            onError?.("The payment window closed or an error occurred. Please try again.");
-          }}
-          forceReRender={[amount, currency, donorName, donorEmail]}
-        />
+      <PayPalButtons
+        fundingSource="card"
+        style={{
+          layout: "vertical",
+          color: "black",
+          shape: "rect",
+          label: "donate",
+          tagline: false,
+        }}
+        createOrder={handleCreateOrder}
+        onApprove={handleApprove}
+        onError={(err) => {
+          console.error("PayPal Button Error:", err);
+          onError?.(
+            language === "fr"
+              ? "La fenêtre de paiement s'est fermée ou une erreur est survenue. Veuillez réessayer."
+              : "The payment window closed or an error occurred. Please try again."
+          );
+        }}
+        forceReRender={[amount, currency, donorName, donorEmail, language]}
+      />
     </div>
   );
 }
@@ -142,34 +161,38 @@ export default function PayPalDonateButton({
   onSuccess,
   onError,
 }: PayPalDonateButtonProps) {
+  const { language } = useI18n();
   const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "";
 
   if (!clientId) {
     return (
       <div className="p-4 bg-yellow-50 border border-yellow-100 rounded-lg text-yellow-700 text-sm">
-        PayPal configuration missing. Please check your environment variables.
+        {language === "fr"
+          ? "Configuration PayPal manquante. Veuillez vérifier vos variables d'environnement."
+          : "PayPal configuration missing. Please check your environment variables."}
       </div>
     );
   }
 
-    return (
-      <div className="w-full">
-          <PayPalScriptProvider
-            options={{
-              clientId: clientId,
-              currency: currency,
-              intent: "capture",
-            }}
-          >
-          <ButtonsWrapper
-            amount={amount}
-            currency={currency}
-            donorName={donorName}
-            donorEmail={donorEmail}
-            onSuccess={onSuccess}
-            onError={onError}
-          />
-        </PayPalScriptProvider>
-      </div>
-    );
+  return (
+    <div className="w-full">
+      <PayPalScriptProvider
+        options={{
+          clientId: clientId,
+          currency: currency,
+          intent: "capture",
+          locale: language === "fr" ? "fr_FR" : "en_US",
+        }}
+      >
+        <ButtonsWrapper
+          amount={amount}
+          currency={currency}
+          donorName={donorName}
+          donorEmail={donorEmail}
+          onSuccess={onSuccess}
+          onError={onError}
+        />
+      </PayPalScriptProvider>
+    </div>
+  );
 }

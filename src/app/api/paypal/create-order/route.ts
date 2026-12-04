@@ -31,37 +31,33 @@ export async function POST(request: NextRequest) {
 
     const accessToken = await generateAccessToken();
 
+        const numericAmount = Number(amount);
+    if (isNaN(numericAmount) || numericAmount <= 0) {
+      return NextResponse.json(
+        { error: "Invalid donation amount" },
+        { status: 400 }
+      );
+    }
+
     const orderPayload = {
       intent: "CAPTURE",
       purchase_units: [
         {
           amount: {
             currency_code: currency,
-            value: amount.toFixed(2),
+            value: numericAmount.toFixed(2),
           },
-          description: "Donation to Madagascar Turtle Conservation",
+          description: "Donation to Salamandra Nature - Madagascar Turtle Conservation",
           custom_id: `donation_${Date.now()}`,
         },
       ],
-      payer: {
-        email_address: donorEmail,
-        name: {
-          given_name: donorName.split(" ")[0] || "Anonymous",
-          surname: donorName.split(" ").slice(1).join(" ") || "Donor",
-        },
-      },
-      payment_source: {
-        paypal: {
-          experience_context: {
-            brand_name: "Salamandra Nature",
-            shipping_preference: "NO_SHIPPING",
-            user_action: "PAY_NOW",
-            return_url: "https://example.com/return",
-            cancel_url: "https://example.com/cancel",
-          },
-        },
+      application_context: {
+        brand_name: "Salamandra Nature",
+        shipping_preference: "NO_SHIPPING",
+        user_action: "PAY_NOW",
       },
     };
+
 
     const response = await fetch(`${PAYPAL_API_URL}/v2/checkout/orders`, {
       method: "POST",

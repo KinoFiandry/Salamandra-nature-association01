@@ -241,7 +241,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-5">
               <Link
                 href="/donate"
-                className="group bg-terracotta-500 hover:bg-terracotta-400 text-white px-8 py-4 rounded-2xl font-bold text-lg transition-all shadow-xl shadow-terracotta-900/20 flex items-center justify-center gap-2"
+                className="group bg-terracotta-600 hover:bg-terracotta-500 text-white px-8 py-4 rounded-2xl font-bold text-lg transition-all shadow-xl shadow-terracotta-900/20 flex items-center justify-center gap-2"
               >
                 {t('hero.cta')}
                 <Heart className="w-5 h-5 group-hover:scale-110 transition-transform" />
@@ -374,7 +374,7 @@ export default function Home() {
                     <h3 className="text-xl font-bold text-sage-800 dark:text-sage-100 mb-4">
                       {language === 'fr' ? item.title_fr : item.title_en}
                     </h3>
-                    <p className="text-sage-700/60 dark:text-sage-300/70 mb-6 line-clamp-2">
+                    <p className="text-sage-700 dark:text-sage-300 mb-6 line-clamp-2">
                       {language === 'fr' ? item.content_fr : item.content_en}
                     </p>
                     <Link href="/news" className="inline-flex items-center gap-2 text-terracotta-600 dark:text-terracotta-400 font-bold group/link">
@@ -403,7 +403,7 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-black text-sage-800 dark:text-sage-100 mb-6">
               {language === 'fr' ? 'Les Membres de l\'Association' : 'Meet the Team'}
             </h2>
-            <p className="text-xl text-sage-700/60 dark:text-sage-300/70 max-w-2xl mx-auto">
+            <p className="text-xl text-sage-700 dark:text-sage-300 max-w-2xl mx-auto">
               {language === 'fr'
                 ? 'Des passionnés dédiés à la protection des tortues terrestres de Madagascar.'
                 : 'Passionate individuals dedicated to protecting Madagascar\'s land tortoises.'}
@@ -519,7 +519,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="border-t border-sage-900 mt-20 pt-10 text-center text-sage-200/40 text-sm">
+          <div className="border-t border-sage-900 mt-20 pt-10 text-center text-sage-200/80 text-sm">
             &copy; {new Date().getFullYear()} Salamandra Nature - Madagascar.
           </div>
         </div>

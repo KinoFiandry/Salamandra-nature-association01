@@ -116,10 +116,12 @@ export function Navbar() {
             <LanguageSwitcher />
             <button
               onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+              aria-expanded={isOpen}
               className="text-sage-800 dark:text-sage-200 p-2"
-            >
+                >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+          </button>
           </div>
         </div>
       </div>

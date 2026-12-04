@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { DarkModeToggle } from "./DarkModeToggle";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
 
@@ -13,6 +13,22 @@ export function Navbar() {
   const { t } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
+  const [desktopAboutOpen, setDesktopAboutOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent | TouchEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDesktopAboutOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+    };
+  }, []);
   const pathname = usePathname();
 
   if (pathname === "/donate" || (pathname?.startsWith("/admin") && pathname !== "/admin/login")) {
@@ -64,19 +80,46 @@ export function Navbar() {
               </Link>
 
               {/* About Us dropdown — pure CSS hover, no React state */}
-              <div className="relative group">
-                <button className="flex items-center gap-1 text-sm font-semibold text-sage-700/70 dark:text-sage-300/80 hover:text-sage-800 dark:hover:text-sage-100 transition-colors">
+              <div
+                ref={dropdownRef}
+                className="relative group flex items-center gap-1"
+                onMouseEnter={() => setDesktopAboutOpen(true)}
+                onMouseLeave={() => setDesktopAboutOpen(false)}
+              >
+                <Link
+                  href="/about"
+                  onClick={() => setDesktopAboutOpen(false)}
+                  className="text-sm font-semibold text-sage-700 dark:text-sage-300 hover:text-terracotta-600 dark:hover:text-sage-100 transition-colors"
+                >
                   {t("nav.about")}
-                  <ChevronDown className="w-4 h-4 transition-transform duration-150 group-hover:rotate-180" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setDesktopAboutOpen((prev) => !prev)}
+                  aria-label="Afficher le sous-menu L'Association"
+                  aria-expanded={desktopAboutOpen}
+                  className="p-1 text-sage-700 dark:text-sage-300 hover:text-terracotta-600 transition-colors"
+                >
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-150 ${
+                      desktopAboutOpen ? "rotate-180" : "group-hover:rotate-180"
+                    }`}
+                  />
                 </button>
 
-                {/* pt-2 bridges the gap so the menu doesn't flicker on mouse-move */}
-                <div className="absolute top-full left-0 pt-2 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-100 z-50">
+                <div
+                  className={`absolute top-full left-0 pt-2 transition-opacity duration-150 z-50 ${
+                    desktopAboutOpen
+                      ? "opacity-100 pointer-events-auto"
+                      : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
+                  }`}
+                >
                   <div className="w-52 bg-white dark:bg-sage-900 rounded-2xl shadow-xl border border-sage-100 dark:border-sage-700 py-2">
                     {aboutSubLinks.map((sub) => (
                       <Link
                         key={sub.href}
                         href={sub.href}
+                        onClick={() => setDesktopAboutOpen(false)}
                         className="block px-5 py-3 text-sm font-semibold text-sage-700 dark:text-sage-200 hover:bg-sage-50 dark:hover:bg-sage-800 hover:text-terracotta-600 dark:hover:text-terracotta-400 transition-colors"
                       >
                         {t(sub.label)}

@@ -11,8 +11,8 @@ export function LanguageSwitcher() {
         onClick={() => setLanguage('en')}
         className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
           language === 'en'
-            ? 'bg-emerald-600 text-white shadow-sm'
-            : 'text-emerald-600 hover:bg-emerald-100'
+            ? 'bg-emerald-800 text-white shadow-sm'
+            : 'text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100'
         }`}
       >
         EN
@@ -21,8 +21,8 @@ export function LanguageSwitcher() {
         onClick={() => setLanguage('fr')}
         className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
           language === 'fr'
-            ? 'bg-emerald-600 text-white shadow-sm'
-            : 'text-emerald-600 hover:bg-emerald-100'
+            ? 'bg-emerald-800 text-white shadow-sm'
+            : 'text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100'
         }`}
       >
         FR

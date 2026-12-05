@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   description:
     "Association à but non lucratif engagée en France et à Madagascar pour la conservation des tortues terrestres endémiques (Sokake, Sokapila), la préservation des habitats naturels et le développement durable.",
   keywords: [
+    "salamandranature",
+    "Salamandra Nature",
+    "Association Salamandra Nature",
     "Salamandra Nature",
     "Association Salamandra Nature",
     "tortues Madagascar",
@@ -62,7 +65,11 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Salamandra Nature",
-    alternateName: ["Salamandra Nature Association", "Association Salamandra Nature"],
+    alternateName: [
+      "salamandranature",
+      "Salamandra Nature Association",
+      "Association Salamandra Nature",
+    ],
     url: SITE_URL,
   };
 

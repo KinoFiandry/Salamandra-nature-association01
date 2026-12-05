@@ -58,7 +58,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
+  const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Salamandra Nature",
@@ -66,22 +66,46 @@ export default function RootLayout({
     url: SITE_URL,
   };
 
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    name: "Salamandra Nature",
+    url: SITE_URL,
+    logo: `${SITE_URL}/images/logo.png`,
+    foundingDate: "2004",
+    email: "salamandra.nature2@gmail.com",
+    telephone: "+33665442947",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Résidence les Villas de Saint Florent",
+      postalCode: "20232",
+      addressLocality: "OLETTA",
+      addressCountry: "FR",
+    },
+    sameAs: [
+      "https://web.facebook.com/SalamandraNature", // Remplacez par vos vrais liens sociaux
+      "https://instagram.com...",
+    ],
+  };
+
   return (
     <html lang="fr" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://iqxjqpxnurxlmolncews.supabase.co" />
-        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://iqxjqpxnurxlmolncews.supabase.co" />
+        <link rel="preconnect" href="https://supabase.co" />
+        <link rel="preconnect" href="https://unsplash.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://supabase.co" />
         {/* Anti-flash: apply theme class before paint */}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d)){document.documentElement.classList.add('dark');}})();`,
           }}
         />
-        {/* Données structurées Google pour afficher "Salamandra Nature" dans les résultats */}
+        {/* Données structurées Google (Site Web + Organisation ONG) */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([websiteJsonLd, organizationJsonLd]),
+          }}
         />
       </head>
       <body className="antialiased font-sans" suppressHydrationWarning>

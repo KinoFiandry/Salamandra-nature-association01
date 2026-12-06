@@ -24,7 +24,7 @@ export async function generateAccessToken(): Promise<string> {
 
   if (!response.ok) {
     const error = await response.text();
-    throw new Error(`Failed to get PayPal access token: ${error}`);
+    throw new Error(`Failed to get PayPal access token (env=${process.env.PAYPAL_ENV}, id=${clientId.slice(0, 6)}..., secretLen=${clientSecret.length}): ${error}`);
   }
 
   const data = await response.json();

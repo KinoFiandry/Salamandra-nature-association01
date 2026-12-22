@@ -27,7 +27,7 @@ export default function DonatePage() {
     amount: string;
     orderId: string;
   } | null>(null);
-
+  const [paymentError, setPaymentError] = useState<string | null>(null);
   const actualAmount =
     customAmount && parseFloat(customAmount) > 0
       ? parseFloat(customAmount)
@@ -62,6 +62,7 @@ export default function DonatePage() {
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (donorName && donorEmail && actualAmount > 0) {
+      setPaymentError(null);
       setFormSubmitted(true);
     }
   };
@@ -337,24 +338,53 @@ export default function DonatePage() {
                   </p>
                 </div>
 
+                {paymentError && (
+                  <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm text-center">
+                    <p className="font-bold mb-1">
+                      {language === "fr" ? "Paiement non abouti" : "Payment failed"}
+                    </p>
+                    <p>{paymentError}</p>
+                  </div>
+                )}
+
                 <PayPalDonateButton
                   amount={actualAmount}
                   currency="EUR"
                   donorName={donorName}
                   donorEmail={donorEmail}
-                  onSuccess={handlePayPalSuccess}
-                  onError={(err) => console.error("Payment error:", err)}
+                  onSuccess={(data) => {
+                    setPaymentError(null);
+                    handlePayPalSuccess(data);
+                  }}
+                  onError={(err) => {
+                    console.error("Payment error:", err);
+                    setPaymentError(
+                      language === "fr"
+                        ? "La transaction a été refusée par votre banque ou annulée. Veuillez vérifier votre carte ou essayer une autre carte."
+                        : "The transaction was declined by your bank or canceled. Please check your card or try another one."
+                    );
+                  }}
                 />
 
-                <div className="mt-6 flex items-center justify-center gap-3 grayscale opacity-50">
-                  <Image
-                    src="https://www.paypalobjects.com/webstatic/mktg/logo/AM_mc_vs_dc_ae.jpg"
-                    alt="Credit Cards"
-                    width={160}
-                    height={24}
-                    style={{ height: '1.5rem', width: 'auto' }}
-                  />
+                {/* Badges moyens de paiement acceptés (nets et sans image externe) */}
+                <div className="mt-6 pt-4 border-t border-sage-100 flex flex-col items-center gap-2">
+                  <span className="text-xs text-sage-500 font-medium">
+                    {language === "fr" ? "Cartes acceptées" : "Accepted cards"}
+                  </span>
+                  <div className="flex items-center justify-center gap-2">
+                    <span className="px-3 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-black tracking-wider text-blue-900">
+                      VISA
+                    </span>
+                    <span className="px-3 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-black tracking-wider text-red-600">
+                      Mastercard
+                    </span>
+                    <span className="px-3 py-1 bg-slate-50 border border-slate-200 rounded text-xs font-black tracking-wider text-sky-700">
+                      AMEX
+                    </span>
+                  </div>
                 </div>
+
+                
               </div>
             )}
           </div>

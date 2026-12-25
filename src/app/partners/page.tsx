@@ -87,42 +87,84 @@ export default function PartnersPage() {
                     : (language === 'fr' ? 'Partenaires Locaux' : 'Local Partners')}
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-                  {partners.filter(p => p.type === type).map((partner) => (
-                    <motion.a
-                      key={partner.id}
-                      href={partner.website_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      whileHover={{ y: -5 }}
-                      className="bg-white p-8 rounded-[2rem] border border-sage-100 shadow-sm flex flex-col items-center justify-center gap-4 group transition-all hover:shadow-xl hover:border-sage-200"
-                    >
-                      <div className="w-24 h-24 relative group-hover:scale-105 transition-transform duration-300">
-                        {partner.logo_url ? (
-                          <Image
-                            src={partner.logo_url}
-                            alt={partner.name}
-                            fill
-                            sizes="96px"
-                            className="object-contain"
-                          />
-                        ) : (
-                          <div className="w-full h-full bg-sage-50 rounded-full flex items-center justify-center text-sage-300">
-                            <Handshake className="w-10 h-10" />
+                  {partners
+                    .filter((p) => p.type === type)
+                    .map((partner) => {
+                      const rawUrl = partner.website_url?.trim();
+                      const hasLink = Boolean(rawUrl && rawUrl !== "#");
+                      const href = hasLink
+                        ? rawUrl!.startsWith("http")
+                          ? rawUrl
+                          : `https://${rawUrl}`
+                        : undefined;
+
+                      const cardInner = (
+                        <>
+                          <div
+                            className={`w-24 h-24 relative transition-transform duration-300 ${
+                              hasLink ? "group-hover:scale-105" : ""
+                            }`}
+                          >
+                            {partner.logo_url ? (
+                              <Image
+                                src={partner.logo_url}
+                                alt={partner.name}
+                                fill
+                                sizes="96px"
+                                className="object-contain"
+                              />
+                            ) : (
+                              <div className="w-full h-full bg-sage-50 rounded-full flex items-center justify-center text-sage-300">
+                                <Handshake className="w-10 h-10" />
+                              </div>
+                            )}
                           </div>
-                        )}
-                      </div>
-                      <div className="text-center">
-                        <span className="block font-bold text-sage-800 group-hover:text-terracotta-500 transition-colors">
-                          {partner.name}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-terracotta-400 font-medium mt-1">
-                          Visit Website <ExternalLink className="w-3 h-3" />
-                        </span>
-                      </div>
-                    </motion.a>
-                  ))}
+                          <div className="text-center">
+                            <span
+                              className={`block font-bold text-sage-800 transition-colors ${
+                                hasLink ? "group-hover:text-terracotta-600" : ""
+                              }`}
+                            >
+                              {partner.name}
+                            </span>
+                            {hasLink && (
+                              <span className="inline-flex items-center gap-1 text-xs text-terracotta-600 font-medium mt-1">
+                                {language === "fr" ? "Visiter le site" : "Visit Website"}{" "}
+                                <ExternalLink className="w-3 h-3" />
+                              </span>
+                            )}
+                          </div>
+                        </>
+                      );
+
+                      if (hasLink) {
+                        return (
+                          <motion.a
+                            key={partner.id}
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            whileHover={{ y: -5 }}
+                            className="bg-white p-8 rounded-[2rem] border border-sage-100 shadow-sm flex flex-col items-center justify-center gap-4 group transition-all hover:shadow-xl hover:border-sage-200 cursor-pointer"
+                          >
+                            {cardInner}
+                          </motion.a>
+                        );
+                      }
+
+                      return (
+                        <motion.div
+                          key={partner.id}
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          className="bg-white p-8 rounded-[2rem] border border-sage-100 shadow-sm flex flex-col items-center justify-center gap-4 cursor-default"
+                        >
+                          {cardInner}
+                        </motion.div>
+                      );
+                    })}
                 </div>
               </div>
             ))}

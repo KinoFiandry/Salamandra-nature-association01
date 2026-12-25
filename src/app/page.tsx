@@ -271,7 +271,7 @@ export default function Home() {
             {[
               { target: 20, prefix: "+", label: "impact.years" },
               { target: 3000, prefix: "+", label: "impact.turtles" },
-              { target: 50, prefix: "", label: "impact.communities" },
+              { target: 20, prefix: "+", label: "impact.communities" },
               { target: 10, prefix: "+", label: "impact.hectares" },
               { target: 30, prefix: "+", label: "impact.partners" },
             ].map((stat, i) => (

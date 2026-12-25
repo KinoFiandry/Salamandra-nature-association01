@@ -7,6 +7,31 @@ import { supabase } from "@/lib/supabase";
 import { motion } from "framer-motion";
 import { Users } from "lucide-react";
 
+function formatDescription(text: string) {
+  if (!text) return null;
+  const parts = text.split(/(\*\*.*?\*\*|\*[^*]+?\*)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong
+          key={index}
+          className="font-bold text-[#4B5320] dark:text-sage-200 text-xl"
+        >
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*")) {
+      return (
+        <em key={index} className="italic">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    return part;
+  });
+}
+
 export default function TeamPage() {
   const { language } = useI18n();
   const [teamMembers, setTeamMembers] = useState<any[]>([]);
@@ -22,6 +47,7 @@ export default function TeamPage() {
         setLoading(false);
       });
   }, []);
+
   useEffect(() => {
     if (!loading && typeof window !== "undefined" && window.location.hash) {
       const targetId = window.location.hash.replace("#", "");
@@ -33,7 +59,7 @@ export default function TeamPage() {
       }
     }
   }, [loading]);
-  
+
   return (
     <div className="min-h-screen bg-white dark:bg-sage-950 pb-20 transition-colors duration-300">
       {/* En-tête */}
@@ -108,7 +134,7 @@ export default function TeamPage() {
                       {role}
                     </p>
                     <p className="whitespace-pre-line text-sage-700/80 dark:text-sage-300/90 text-lg leading-relaxed">
-                      {bio}
+                      {formatDescription(bio)}
                     </p>
                   </div>
                 </motion.div>
